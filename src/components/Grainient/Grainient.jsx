@@ -187,9 +187,9 @@ export function Grainient({
         uSaturation:     { value: 0.85 },
         uCenterOffset:   { value: new Float32Array([0, 0]) },
         uZoom:           { value: 0.88 },
-        uColor1:         { value: new Float32Array(hexToRgb(color1)) },
-        uColor2:         { value: new Float32Array(hexToRgb(color2)) },
-        uColor3:         { value: new Float32Array(hexToRgb(color3)) },
+        uColor1:         { value: new Float32Array([0, 0, 0]) },
+        uColor2:         { value: new Float32Array([0, 0, 0]) },
+        uColor3:         { value: new Float32Array([0, 0, 0]) },
         uLightMode:      { value: 0.0 }
       }
     });

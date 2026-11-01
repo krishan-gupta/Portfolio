@@ -1,13 +1,11 @@
-import React, { useRef, useEffect } from 'react';
+import React from 'react';
 import { tracks } from '../../data/tracks';
 import { Link } from '../../router';
 import './BranchedMenu.css';
 
 export function BranchedMenu({ activeTrackId, onSelectTrack, isCompact = false }) {
-  const containerRef = useRef(null);
-
   return (
-    <div className={`branched-menu-wrapper ${isCompact ? 'branched-menu-compact' : ''}`} ref={containerRef}>
+    <div className={`branched-menu-wrapper ${isCompact ? 'branched-menu-compact' : ''}`}>
       {/* Root Node */}
       <div className="branched-root-node">
         <div className="branched-root-badge">

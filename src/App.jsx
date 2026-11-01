@@ -15,7 +15,6 @@ import { ProjectDetailPage } from './pages/ProjectDetail';
 import { ResumePage } from './pages/Resume';
 import { NotFoundPage } from './pages/NotFound';
 
-import './styles/base.css';
 import './App.css';
 
 function MainRouter() {

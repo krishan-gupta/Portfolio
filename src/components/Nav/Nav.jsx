@@ -19,10 +19,12 @@ export function Nav() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  useEffect(() => {
+  const [prevPathname, setPrevPathname] = useState(pathname);
+  if (prevPathname !== pathname) {
+    setPrevPathname(pathname);
     setMobileMenuOpen(false);
     setResumeDropdownOpen(false);
-  }, [pathname]);
+  }
 
   return (
     <header className={`nav-header ${isScrolled ? 'nav-scrolled' : ''}`}>

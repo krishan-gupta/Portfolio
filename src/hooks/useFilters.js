@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo, useCallback } from 'react';
+import { useState, useMemo, useCallback } from 'react';
 import { useRoute } from '../router';
 
 export function useFilters(initialProjects) {
@@ -11,12 +11,14 @@ export function useFilters(initialProjects) {
   const [visibleCount, setVisibleCount] = useState(12);
 
   // Sync state if URL query changes
-  useEffect(() => {
+  const [prevQuery, setPrevQuery] = useState(query);
+  if (prevQuery !== query) {
+    setPrevQuery(query);
     if (query.cat && query.cat !== category) setCategory(query.cat);
     if (query.q !== undefined && query.q !== searchQuery) setSearchQuery(query.q);
     if (query.sort && query.sort !== sortBy) setSortBy(query.sort);
     if (query.view && query.view !== viewMode) setViewMode(query.view);
-  }, [query.cat, query.q, query.sort, query.view]);
+  }
 
   // Update URL query when filters change
   const updateUrl = useCallback((newCat, newQ, newSort, newView) => {

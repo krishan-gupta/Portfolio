@@ -11,12 +11,6 @@
   overflow: hidden;
 }
 
-.resume-title {
-  font-size: clamp(2.5rem, 6vw, 4.25rem);
-  font-weight: 800;
-  margin-bottom: 1rem;
-}
-
 .page-title-tech {
   position: relative;
   width: min(90vw, 600px);
@@ -159,25 +153,6 @@
 .education-details {
   font-size: 0.92rem;
   color: var(--text-muted);
-}
-
-/* Highlighted Skills Grid */
-.skills-tags-cluster {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  margin-bottom: 1.5rem;
-}
-
-.highlighted-skill-pill {
-  padding: 0.5rem 1rem;
-  background: rgba(255, 122, 26, 0.08);
-  border: 1px solid rgba(255, 122, 26, 0.25);
-  border-radius: var(--radius-full);
-  color: var(--accent-2);
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  font-weight: 600;
 }
 
 /* ISRO Showcase Card */

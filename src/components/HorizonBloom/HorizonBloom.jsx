@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState, useCallback, useImperativeHandle, forwardRef } from 'react';
+import React, { useEffect, useRef, useCallback, useImperativeHandle, forwardRef } from 'react';
 import './HorizonBloom.css';
 
 function hexToRgb(hex, fallback = { r: 240, g: 138, b: 60 }) {
@@ -232,7 +232,6 @@ export const HorizonBloom = forwardRef(function HorizonBloom(
       if (clouds > 0) {
         ctx.save();
         ctx.globalAlpha = 0.08 * clouds * currentSunrise;
-        const driftX = (state.time * 6 * drift) % width;
         const cloudGrad = ctx.createLinearGradient(0, planetY - 60, 0, planetY + 15);
         cloudGrad.addColorStop(0, 'rgba(255, 179, 71, 0)');
         cloudGrad.addColorStop(0.6, `rgba(${c0.r}, ${c0.g}, ${c0.b}, 0.25)`);

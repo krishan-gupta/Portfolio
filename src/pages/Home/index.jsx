@@ -34,7 +34,9 @@ export function HomePage() {
   const horizonRef = useRef(null);
   const heroRef = useRef(null);
   const [isBloomPaused, setIsBloomPaused] = useState(false);
-  const [reducedMotion, setReducedMotion] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(() => (
+    typeof window !== 'undefined' ? window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches || false : false
+  ));
   const [isMobile, setIsMobile] = useState(
     typeof window !== 'undefined' ? window.innerWidth < 640 : false
   );
@@ -48,7 +50,6 @@ export function HomePage() {
   useEffect(() => {
     const motionQuery = window.matchMedia?.('(prefers-reduced-motion: reduce)');
     if (motionQuery) {
-      setReducedMotion(motionQuery.matches);
       const onMotionChange = (e) => setReducedMotion(e.matches);
       motionQuery.addEventListener('change', onMotionChange);
       return () => motionQuery.removeEventListener('change', onMotionChange);
@@ -344,7 +345,7 @@ export function HomePage() {
               <div className="about-stats-row">
                 <StatTile target={projects.length} suffix="" label="Projects" />
                 <StatTile target={1} suffix="" label="Patent filed" />
-                <StatTile target={achievementsData.certifications.length} suffix="" label="Certifications passed" />
+                <StatTile target={certifications.length} suffix="" label="Certifications passed" />
                 <StatTile target={1} suffix="x" label="AWS Certified" />
               </div>
             </div>

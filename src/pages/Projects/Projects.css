@@ -12,12 +12,6 @@
   text-align: center;
 }
 
-.projects-title {
-  font-size: clamp(2.5rem, 6vw, 4.25rem);
-  font-weight: 800;
-  margin-bottom: 1rem;
-}
-
 .page-title-tech {
   position: relative;
   width: min(90vw, 600px);

@@ -144,18 +144,6 @@ export const csFundamentals = [
   'SQL'
 ];
 
-export const additionalTech = [
-  'Git',
-  'GitHub',
-  'Arduino',
-  'ESP32',
-  'NumPy',
-  'Pandas',
-  'Fastify',
-  'PostgreSQL',
-  'Redis'
-];
-
 export const areasOfInterest = [
   'AI / ML & Neural Networks',
   'Generative Imaging',

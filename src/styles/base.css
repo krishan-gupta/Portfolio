@@ -311,10 +311,6 @@ code, pre, .mono {
   50% { opacity: 0.7; }
 }
 
-.animate-fade-in {
-  animation: fadeIn 0.6s var(--ease-out) forwards;
-}
-
 /* Reduced motion preference */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

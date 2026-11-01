@@ -43,9 +43,8 @@ A modern, high-performance developer portfolio showcasing practical tools, AI/ML
 
 ```text
 Portfolio/
-├── public/                # Static assets, favicon, and documents
+├── public/                # Static assets, avatar, and certificates
 ├── src/
-│   ├── assets/            # Project graphics and media
 │   ├── components/        # Reusable UI & WebGL components
 │   │   ├── HorizonBloom/  # OGL-powered 3D horizon bloom
 │   │   ├── Meteors/       # Canvas meteor animation
@@ -56,7 +55,7 @@ Portfolio/
 │   │   ├── TechIcon/      # Dynamic tech stack SVG icons
 │   │   └── Loader/        # First-load intro transition
 │   ├── data/              # Projects, certifications, achievements & resume data
-│   ├── hooks/             # Custom hooks (useReveal, useCountUp, etc.)
+│   ├── hooks/             # Custom hooks (useReveal, useFilters)
 │   ├── pages/             # Page components
 │   │   ├── Home/          # Hero, About, Skills, Featured Projects, Contact
 │   │   ├── Projects/      # Full projects gallery with filters

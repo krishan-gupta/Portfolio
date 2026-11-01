@@ -69,6 +69,54 @@ export function SlingTop({
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  const relaxIcon = useCallback(() => {
+    if (iconRef.current) {
+      iconRef.current.style.transition = 'transform 360ms cubic-bezier(0.23, 1, 0.32, 1)';
+      iconRef.current.style.transform = 'rotate(0deg)';
+    }
+  }, []);
+
+  const launchDot = useCallback(() => {
+    dotPending.current = false;
+    if (dotTimer.current) clearTimeout(dotTimer.current);
+    relaxIcon();
+    const { ux, uy } = dir.current;
+    const base = Math.atan2(-uy, -ux);
+    const cone = (spread * Math.PI) / 180;
+    const push = 0.85 + 0.35 * power.current;
+
+    dotRefs.current.forEach((dot, i) => {
+      if (!dot) return;
+      const lead = i === 0;
+      const angle = base + (lead ? 0 : (Math.random() + Math.random() - 1) * (cone / 2));
+      const cx = Math.cos(angle);
+      const cy = Math.sin(angle);
+      const reach = (lead ? flight : flight * (0.3 + Math.random())) * push;
+      const drift = lead ? 0 : (Math.random() - 0.5) * flight * 0.4;
+      const scale = lead ? 1 : 0.3 + Math.random() * 0.6;
+      const shrink = lead ? 0.6 : scale * (0.2 + Math.random() * 0.4);
+      const duration = lead ? DOT_MS : DOT_MS * (0.7 + Math.random());
+      const delay = lead ? 0 : Math.random() * 60;
+      const to = wellR + reach;
+
+      dot.animate(
+        [
+          { transform: `translate(${cx * wellR}px, ${cy * wellR}px) scale(${scale})` },
+          { transform: `translate(${cx * to - cy * drift}px, ${cy * to + cx * drift}px) scale(${shrink})` }
+        ],
+        { duration, delay, easing: EASE_OUT, fill: 'none' }
+      );
+      dot.animate(
+        [
+          { opacity: 1, offset: 0 },
+          { opacity: 1, offset: 0.55 },
+          { opacity: 0, offset: 1 }
+        ],
+        { duration, delay, easing: 'linear', fill: 'none' }
+      );
+    });
+  }, [flight, spread, wellR, relaxIcon]);
+
   // Update visual state (rubber bands, progress arc, arrow icon aim)
   const setPadPos = useCallback((x, y) => {
     posRef.current = { x, y };
@@ -120,55 +168,7 @@ export function SlingTop({
     if (dotPending.current && proj <= size / 4) {
       launchDot();
     }
-  }, [ARM, wellR, padR, size]);
-
-  const relaxIcon = () => {
-    if (iconRef.current) {
-      iconRef.current.style.transition = 'transform 360ms cubic-bezier(0.23, 1, 0.32, 1)';
-      iconRef.current.style.transform = 'rotate(0deg)';
-    }
-  };
-
-  const launchDot = () => {
-    dotPending.current = false;
-    if (dotTimer.current) clearTimeout(dotTimer.current);
-    relaxIcon();
-    const { ux, uy } = dir.current;
-    const base = Math.atan2(-uy, -ux);
-    const cone = (spread * Math.PI) / 180;
-    const push = 0.85 + 0.35 * power.current;
-
-    dotRefs.current.forEach((dot, i) => {
-      if (!dot) return;
-      const lead = i === 0;
-      const angle = base + (lead ? 0 : (Math.random() + Math.random() - 1) * (cone / 2));
-      const cx = Math.cos(angle);
-      const cy = Math.sin(angle);
-      const reach = (lead ? flight : flight * (0.3 + Math.random())) * push;
-      const drift = lead ? 0 : (Math.random() - 0.5) * flight * 0.4;
-      const scale = lead ? 1 : 0.3 + Math.random() * 0.6;
-      const shrink = lead ? 0.6 : scale * (0.2 + Math.random() * 0.4);
-      const duration = lead ? DOT_MS : DOT_MS * (0.7 + Math.random());
-      const delay = lead ? 0 : Math.random() * 60;
-      const to = wellR + reach;
-
-      dot.animate(
-        [
-          { transform: `translate(${cx * wellR}px, ${cy * wellR}px) scale(${scale})` },
-          { transform: `translate(${cx * to - cy * drift}px, ${cy * to + cx * drift}px) scale(${shrink})` }
-        ],
-        { duration, delay, easing: EASE_OUT, fill: 'none' }
-      );
-      dot.animate(
-        [
-          { opacity: 1, offset: 0 },
-          { opacity: 1, offset: 0.55 },
-          { opacity: 0, offset: 1 }
-        ],
-        { duration, delay, easing: 'linear', fill: 'none' }
-      );
-    });
-  };
+  }, [ARM, wellR, padR, size, launchDot]);
 
   const scrollToTop = () => {
     window.scrollTo({

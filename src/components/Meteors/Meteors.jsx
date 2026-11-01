@@ -14,9 +14,7 @@ export default function Meteors({
   const [meteors, setMeteors] = useState([]);
 
   useEffect(() => {
-    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) {
-      setMeteors([]);
+    if (typeof window !== 'undefined' && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
       return;
     }
     const generateMeteors = () => {

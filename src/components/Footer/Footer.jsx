@@ -2,8 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { Link } from '../../router';
 import './Footer.css';
 
+const CURRENT_YEAR = new Date().getFullYear();
+
 export function Footer() {
-  const currentYear = new Date().getFullYear();
   const [timeStr, setTimeStr] = useState('');
 
   // Live IST (Chennai) clock
@@ -19,7 +20,7 @@ export function Footer() {
           hour12: true
         });
         setTimeStr(timeInIST);
-      } catch (err) {
+      } catch {
         setTimeStr(now.toLocaleTimeString());
       }
     };
@@ -92,7 +93,7 @@ export function Footer() {
           {/* Right Block: Copyright & Engine Info */}
           <div className="footer-hud-block footer-action-block">
             <div className="footer-copyright-row">
-              <span className="copyright-text">© {currentYear} Krishan Gupta</span>
+              <span className="copyright-text">© {CURRENT_YEAR} Krishan Gupta</span>
               <span className="copyright-sep">·</span>
               <span className="engine-tag">ORBIT // 2029</span>
             </div>
