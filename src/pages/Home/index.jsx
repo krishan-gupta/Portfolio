@@ -9,6 +9,7 @@ import { skillCategories, databaseTech, csFundamentals, areasOfInterest } from '
 import { achievementsData } from '../../data/achievements';
 import { certifications } from '../../data/certifications';
 import { TechIcon } from '../../components/TechIcon/TechIcon';
+import { CodingActivity } from '../../components/CodingActivity/CodingActivity';
 import { useReveal } from '../../hooks/useReveal';
 import './Home.css';
 
@@ -458,11 +459,14 @@ export function HomePage() {
         </div>
       </section>
 
+      {/* 6.5b Engineering Activity (GitHub + LeetCode Contributions) */}
+      <CodingActivity />
+
       {/* 6.6 Patents and Certifications */}
       <section id="achievements" className="section" ref={achievementsRef}>
         <div className="container">
           <div className="section-header">
-            <span className="section-label">04 // RECOGNITION</span>
+            <span className="section-label">05 // RECOGNITION</span>
             <h2 className="section-title">
               <span className="text-gradient">Patents & Certifications</span>
             </h2>

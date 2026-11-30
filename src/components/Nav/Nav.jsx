@@ -34,12 +34,8 @@ export function Nav() {
   return (
     <header className={`nav-header ${isScrolled ? 'nav-scrolled' : ''}`}>
       <div className="nav-container">
-        {/* Monogram Logo: KG */}
+        {/* Brand Name */}
         <Link to="/" className="nav-logo" aria-label="Krishan Gupta Home">
-          <span className="logo-box">
-            <span className="logo-char">KG</span>
-            <span className="logo-dot" />
-          </span>
           <span className="logo-name">
             KRISHAN <span className="logo-sub">GUPTA</span>
           </span>

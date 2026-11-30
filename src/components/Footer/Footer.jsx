@@ -41,9 +41,6 @@ export function Footer() {
           <div className="footer-hud-block footer-identity-block">
             <div className="footer-brand-row">
               <Link to="/" className="footer-hud-logo">
-                <span className="logo-box">
-                  <span className="logo-char">KG</span>
-                </span>
                 <span className="logo-name">
                   KRISHAN <span className="logo-sub">GUPTA</span>
                 </span>
