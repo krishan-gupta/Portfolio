@@ -2,25 +2,26 @@
 
 [![React 19](https://img.shields.io/badge/React-19-blue?logo=react&logoColor=white)](https://react.dev/)
 [![Vite](https://img.shields.io/badge/Vite-8.x-646CFF?logo=vite&logoColor=white)](https://vitejs.dev/)
-[![WebGL / OGL](https://img.shields.io/badge/WebGL-OGL-black?logo=webgl&logoColor=white)](https://github.com/oframe/ogl)
+[![Lenis](https://img.shields.io/badge/Scroll-Lenis-ff7a1a)](https://lenis.darkroom.engineering/)
 [![Vercel Analytics](https://img.shields.io/badge/Vercel-Analytics-000000?logo=vercel&logoColor=white)](https://vercel.com/analytics)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-A modern, high-performance developer portfolio showcasing practical tools, AI/ML research prototypes, certifications, and technical proficiencies. Designed with interactive 3D WebGL graphics, fluid page transitions, and responsive HUD-inspired aesthetics.
+A modern, high-performance developer portfolio showcasing practical tools, AI/ML research prototypes, patent & technology transfer milestones, certifications, and live engineering activity. Designed with custom Canvas effects, smooth Lenis scrolling, fluid page transitions, and responsive HUD-inspired aesthetics.
 
-🌐 **Live Demo:** [portfolio-krishan-gupta.vercel.app](https://portfolio-krishan-gupta.vercel.app) *(or your deployed Vercel URL)*
+🌐 **Live Demo:** [krishan-gupta.vercel.app](https://krishan-gupta.vercel.app)
 
 ---
 
 ## ✨ Features
 
-- **Interactive 3D / WebGL Experience:** Custom WebGL horizon bloom (`OGL`), meteor rain effects, and dynamic grain gradients.
-- **Dynamic Project Showcase:** Filterable projects catalog with dedicated project detail views (`/projects/:slug`), tech tags, metrics, and live demo / GitHub repo links.
-- **Multi-Track Resume (`/resume`):** Specialized interactive views for different domains (Developer, AI/ML, etc.) alongside downloadable PDF access.
-- **Interactive Metric Counters & Achievements:** Animated telemetry counters and verified certification badges.
+- **Interactive Canvas & Smooth Scrolling:** Custom Canvas horizon bloom, meteor rain effects, `STRETCH ME` physics scroll-to-top button, and damped **Lenis** smooth scrolling.
+- **Unified Engineering Activity Heatmap:** Live-synced **GitHub + LeetCode** 52-week contribution heatmap with `localStorage` caching, offline snapshot fallback, and a serverless `/api/leetcode` proxy.
+- **Dynamic Project Showcase:** Filterable projects catalog (`/projects`) with grid/list views, instant URL-synced search/filters, and dedicated project detail views (`/projects/:slug`).
+- **Multi-Track Resume (`/resume`):** Specialized interactive views for **Developer**, **AI/ML & Research**, and **Leadership**, including a dedicated **Patent & Technology Transfer** showcase (`IN202641084492 A1`).
+- **Interactive Metric Counters & Achievements:** Animated telemetry counters, clickable patent/certification cards, and verified credential links.
 - **Integrated Contact Form:** Powered by [Web3Forms](https://web3forms.com) with real-time status feedback and spam protection.
-- **Real-Time Telemetry & HUD:** Live Chennai (IST) clock, coordinate telemetry (`12.8406° N, 80.1534° E`), and interactive floating social dock.
-- **Traffic Insights:** Real-time privacy-friendly analytics via `@vercel/analytics`.
+- **Real-Time Telemetry & HUD:** Live Chennai (IST) clock, coordinate telemetry (`12.8406° N, 80.1534° E`), vertical social dock, and availability side tab.
+- **Traffic Insights:** Privacy-friendly analytics via `@vercel/analytics`.
 - **Accessibility & Performance:** Reduced-motion detection, optimized asset pipelines, lightweight custom router, and fast load times with Vite.
 
 ---
@@ -30,9 +31,10 @@ A modern, high-performance developer portfolio showcasing practical tools, AI/ML
 | Domain | Technologies |
 |---|---|
 | **Core Framework** | [React 19](https://react.dev/), [Vite](https://vitejs.dev/) |
-| **Graphics & 3D** | [OGL](https://github.com/oframe/ogl) (Minimal WebGL library) |
-| **Styling** | Vanilla CSS (Modern CSS Variables, Glassmorphism, CSS Grid & Flexbox) |
+| **Scrolling & Motion** | [Lenis](https://lenis.darkroom.engineering/), Custom HTML5 Canvas |
+| **Styling** | Vanilla CSS (CSS Variables, Glassmorphism, CSS Grid & Flexbox) |
 | **Typography** | Inter, JetBrains Mono, Outfit (via Google Fonts) |
+| **Live Activity APIs** | GitHub Contributions API, LeetCode GraphQL (via `/api/leetcode`) |
 | **Forms & Communication** | [Web3Forms](https://web3forms.com) API |
 | **Analytics & Hosting** | [Vercel](https://vercel.com) & [Vercel Web Analytics](https://vercel.com/analytics) |
 | **Linting & Code Quality** | [Oxlint](https://oxc.rs) |
@@ -43,32 +45,43 @@ A modern, high-performance developer portfolio showcasing practical tools, AI/ML
 
 ```text
 Portfolio/
-├── public/                # Static assets, avatar, and certificates
+├── api/
+│   └── leetcode.js        # Vercel serverless proxy for LeetCode GraphQL calendar
+├── public/                # Static assets, avatar, certificates, and patent media
+│   ├── certs/             # Certification images
+│   └── patents/           # Patent publication & technology transfer media
 ├── src/
-│   ├── components/        # Reusable UI & WebGL components
-│   │   ├── HorizonBloom/  # OGL-powered 3D horizon bloom
-│   │   ├── Meteors/       # Canvas meteor animation
-│   │   ├── Nav/           # Header navigation & brand capsule
+│   ├── components/        # Reusable UI & Canvas components
+│   │   ├── BranchedMenu/  # Resume track switcher
+│   │   ├── CodingActivity/# Unified GitHub + LeetCode contribution heatmap
+│   │   ├── ExperienceCard/# Role & impact cards
+│   │   ├── FilterBar/     # Projects search, category & view controls
 │   │   ├── Footer/        # Telemetry footer & live IST clock
-│   │   ├── SocialDock/    # Floating social dock
-│   │   ├── SlingTop/      # Scroll-to-top dynamic action button
-│   │   ├── TechIcon/      # Dynamic tech stack SVG icons
-│   │   └── Loader/        # First-load intro transition
-│   ├── data/              # Projects, certifications, achievements & resume data
+│   │   ├── HorizonBloom/  # Canvas-powered sunrise horizon bloom
+│   │   ├── Loader/        # First-load intro transition
+│   │   ├── Meteors/       # Canvas meteor animation
+│   │   ├── Nav/           # Header navigation & track dropdown
+│   │   ├── ProjectCard/   # 3D tilt project cards
+│   │   ├── SideTab/       # Availability status tab
+│   │   ├── SlingTop/      # Physics slingshot scroll-to-top button
+│   │   ├── SocialDock/    # Vertical floating social dock
+│   │   ├── TechIcon/      # Custom monochrome & brand SVG icons
+│   │   └── TechText/      # Canvas-assisted display typography
+│   ├── data/              # Projects, patents, certifications, tracks & activity
 │   ├── hooks/             # Custom hooks (useReveal, useFilters)
 │   ├── pages/             # Page components
-│   │   ├── Home/          # Hero, About, Skills, Featured Projects, Contact
+│   │   ├── Home/          # Hero, About, Skills, Activity, Recognition, Contact
 │   │   ├── Projects/      # Full projects gallery with filters
 │   │   ├── ProjectDetail/ # Deep dive page per project slug
-│   │   ├── Resume/        # Multi-track resume viewer
+│   │   ├── Resume/        # Multi-track resume & patent showcase
 │   │   └── NotFound/      # 404 handler
-│   ├── router/            # Lightweight client-side router & page transitions
+│   ├── router/            # Lightweight client-side router & hash navigation
 │   ├── styles/            # Base styling & design tokens
-│   ├── App.jsx            # Main app shell & router provider
+│   ├── App.jsx            # Main app shell, Lenis smooth scroll & router provider
 │   └── main.jsx           # React DOM root entry
 ├── .env.example           # Environment template
-├── vercel.json            # Vercel deployment & routing configuration
-└── vite.config.js         # Vite configuration
+├── vercel.json            # Vercel deployment & SPA/API routing configuration
+└── vite.config.js         # Vite configuration & local /api/leetcode dev middleware
 ```
 
 ---
@@ -149,6 +162,7 @@ This project is configured out-of-the-box for deployment on **Vercel**:
 - **Email:** [work.krishan.gupta@gmail.com](mailto:work.krishan.gupta@gmail.com)
 - **LinkedIn:** [linkedin.com/in/krishangupta1607](https://linkedin.com/in/krishangupta1607)
 - **GitHub:** [github.com/krishan-gupta](https://github.com/krishan-gupta)
+- **LeetCode:** [leetcode.com/u/krishan_gupta](https://leetcode.com/u/krishan_gupta/)
 
 ---
 
