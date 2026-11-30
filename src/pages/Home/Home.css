@@ -170,6 +170,10 @@
   pointer-events: none;
   overflow: hidden;
   border-radius: clamp(28px, 5vw, 96px) clamp(28px, 5vw, 96px) 0 0;
+  background:
+    radial-gradient(ellipse 65% 55% at 25% 30%, rgba(46, 23, 9, 0.75) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 50% at 75% 70%, rgba(46, 23, 9, 0.5) 0%, transparent 70%),
+    #060504;
 }
 
 .deck-grainient-vignette {

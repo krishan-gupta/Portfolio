@@ -359,47 +359,26 @@ export function TechIcon({ name, size = 18, className = '' }) {
   // Neural Networks / Deep Learning
   if (norm.includes('neural') || norm.includes('deep learning')) {
     return (
-      <svg width={size} height={size} viewBox="0 0 24 24" className={className} fill="none">
-        <circle cx="5" cy="7" r="2.2" fill="#8B5CF6" />
-        <circle cx="5" cy="17" r="2.2" fill="#8B5CF6" />
-        <circle cx="12" cy="5" r="2.2" fill="#38BDF8" />
-        <circle cx="12" cy="12" r="2.2" fill="#38BDF8" />
-        <circle cx="12" cy="19" r="2.2" fill="#38BDF8" />
-        <circle cx="19" cy="8" r="2.2" fill="#EC4899" />
-        <circle cx="19" cy="16" r="2.2" fill="#EC4899" />
-        <path d="M7 7.5l3-1.5m-3 2.5l3 2.5m-3 5.5l3-4m-3 5l3 2m4-12.5l3 2m-3 4l3-2.5m-3 4l3 3.5m-3-12.5l3 8.5m-3-2l3-7" stroke="#A78BFA" strokeWidth="1" strokeOpacity="0.75" />
+      <svg width={size} height={size} viewBox="0 0 24 24" className={className} fill="none" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M7 7l5-2m-5 2l5 5m-5 5l5-5m-5 5l5 2m0-14l5 3m-5 4l5-4m-5 4l5 4m-5 3l5-3" stroke="rgba(245, 239, 232, 0.45)" />
+        <circle cx="5" cy="7" r="1.75" stroke="#f5efe8" fill="#14110f" />
+        <circle cx="5" cy="17" r="1.75" stroke="#f5efe8" fill="#14110f" />
+        <circle cx="12" cy="5" r="1.75" stroke="#ff7a1a" fill="#14110f" />
+        <circle cx="12" cy="12" r="1.75" stroke="#ff7a1a" fill="#14110f" />
+        <circle cx="12" cy="19" r="1.75" stroke="#ff7a1a" fill="#14110f" />
+        <circle cx="19" cy="8" r="1.75" stroke="#f5efe8" fill="#14110f" />
+        <circle cx="19" cy="16" r="1.75" stroke="#f5efe8" fill="#14110f" />
       </svg>
     );
   }
 
-  // AI / ML & Data Science Category Icon (Neural Processor Silicon Die)
+  // AI / ML & Data Science Category Icon (Minimalist Processor Die)
   if (norm === 'aiml' || norm.includes('data science') || norm.includes('ai / ml') || norm.includes('ai & ml') || norm === 'ai_brain') {
     return (
-      <svg width={size} height={size} viewBox="0 0 24 24" className={className} fill="none">
-        {/* Chip Leads / Pins */}
-        <path d="M1.5 8h2.5m-2.5 4h2.5m-2.5 4h2.5 M20 8h2.5m-2.5 4h2.5m-2.5 4h2.5 M8 1.5v2.5m4-2.5v2.5m4-2.5v2.5 M8 20v2.5m4-2.5v2.5m4-2.5v2.5" stroke="#FF7A1A" strokeWidth="1.2" strokeLinecap="round" opacity="0.85" />
-        {/* Silicon Die Substrate */}
-        <rect x="4" y="4" width="16" height="16" rx="3.5" fill="#181411" stroke="url(#techAiChipStroke)" strokeWidth="1.5" />
-        {/* Neural Synaptic Connections */}
-        <path d="M8 8l2.8 2.8m2.4 0L16 8m0 8l-2.8-2.8m-2.4 0L8 16" stroke="#8B5CF6" strokeWidth="1.2" strokeLinecap="round" opacity="0.8" />
-        {/* Central Neural Matrix Core */}
-        <rect x="10.25" y="10.25" width="3.5" height="3.5" rx="0.8" transform="rotate(45 12 12)" fill="url(#techAiCoreGrad)" />
-        {/* Synaptic Compute Nodes */}
-        <circle cx="8" cy="8" r="1.5" fill="#38BDF8" />
-        <circle cx="16" cy="8" r="1.5" fill="#A855F7" />
-        <circle cx="8" cy="16" r="1.5" fill="#FF7A1A" />
-        <circle cx="16" cy="16" r="1.5" fill="#EC4899" />
-        <defs>
-          <linearGradient id="techAiChipStroke" x1="4" y1="4" x2="20" y2="20" gradientUnits="userSpaceOnUse">
-            <stop stopColor="#FF7A1A" />
-            <stop offset="0.5" stopColor="#8B5CF6" />
-            <stop offset="1" stopColor="#38BDF8" />
-          </linearGradient>
-          <linearGradient id="techAiCoreGrad" x1="10" y1="10" x2="14" y2="14" gradientUnits="userSpaceOnUse">
-            <stop stopColor="#FFB347" />
-            <stop offset="1" stopColor="#FF7A1A" />
-          </linearGradient>
-        </defs>
+      <svg width={size} height={size} viewBox="0 0 24 24" className={className} fill="none" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+        <rect x="5" y="5" width="14" height="14" rx="2.5" stroke="#f5efe8" />
+        <rect x="9" y="9" width="6" height="6" rx="1" stroke="#ff7a1a" />
+        <path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3" stroke="rgba(245, 239, 232, 0.65)" />
       </svg>
     );
   }
@@ -407,47 +386,20 @@ export function TechIcon({ name, size = 18, className = '' }) {
   // Generative Imaging / Computer Vision
   if (norm.includes('generative imaging') || norm.includes('image gen') || norm.includes('diffusion')) {
     return (
-      <svg width={size} height={size} viewBox="0 0 24 24" className={className} fill="none">
-        {/* Picture Frame / Viewfinder */}
-        <rect x="3" y="3.5" width="18" height="17" rx="3.5" fill="#16120E" stroke="url(#techGenImgBorder)" strokeWidth="1.4" />
-        {/* Generative Diffusion Landscape Wave */}
-        <path d="M3.5 16.5l4.8-4.2a1 1 0 0 1 1.4 0l3.3 3.2 3.8-3.6a1 1 0 0 1 1.4 0l2.3 2.1" stroke="url(#techGenImgWave)" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
-        {/* Generative Radiant Sun / Aperture */}
-        <circle cx="8" cy="8.5" r="2.2" fill="url(#techGenImgSun)" />
-        {/* Multi-point AI Synthesis Sparkle */}
-        <path d="M17 5.5l.55 1.45L19 7.5l-1.45.55L17 9.5l-.55-1.45L15 7.5l1.45-.55L17 5.5z" fill="#FF7A1A" />
-        <defs>
-          <linearGradient id="techGenImgBorder" x1="3" y1="3.5" x2="21" y2="20.5" gradientUnits="userSpaceOnUse">
-            <stop stopColor="#8B5CF6" />
-            <stop offset="1" stopColor="#FF7A1A" />
-          </linearGradient>
-          <linearGradient id="techGenImgWave" x1="3.5" y1="12" x2="20.5" y2="19" gradientUnits="userSpaceOnUse">
-            <stop stopColor="#38BDF8" />
-            <stop offset="0.5" stopColor="#8B5CF6" />
-            <stop offset="1" stopColor="#EC4899" />
-          </linearGradient>
-          <linearGradient id="techGenImgSun" x1="6" y1="6.5" x2="10" y2="10.5" gradientUnits="userSpaceOnUse">
-            <stop stopColor="#FBBF24" />
-            <stop offset="1" stopColor="#FF7A1A" />
-          </linearGradient>
-        </defs>
+      <svg width={size} height={size} viewBox="0 0 24 24" className={className} fill="none" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+        <rect x="3" y="4" width="18" height="16" rx="2.5" stroke="#f5efe8" />
+        <circle cx="8.5" cy="9" r="1.5" stroke="#ff7a1a" />
+        <path d="M21 15l-4.5-4.5a1.5 1.5 0 0 0-2.1 0L7 18" stroke="#f5efe8" />
       </svg>
     );
   }
 
-  // Generative AI / GenAI (Modern AI Synthesis)
+  // Generative AI / GenAI
   if (norm.includes('generative') || norm.includes('genai') || norm.includes('ai')) {
     return (
-      <svg width={size} height={size} viewBox="0 0 24 24" className={className} fill="none">
-        <path d="M12 2.5l1.8 4.7L18.5 9l-4.7 1.8L12 15.5l-1.8-4.7L5.5 9l4.7-1.8L12 2.5z" fill="url(#techGenAiSpark)" />
-        <path d="M18.5 14.5l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1 1-2.5z" fill="#38BDF8" />
-        <defs>
-          <linearGradient id="techGenAiSpark" x1="5.5" y1="2.5" x2="18.5" y2="15.5" gradientUnits="userSpaceOnUse">
-            <stop stopColor="#FF7A1A" />
-            <stop offset="0.5" stopColor="#A855F7" />
-            <stop offset="1" stopColor="#EC4899" />
-          </linearGradient>
-        </defs>
+      <svg width={size} height={size} viewBox="0 0 24 24" className={className} fill="none" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M12 3l1.7 4.8L18.5 9.5l-4.8 1.7L12 16l-1.7-4.8L5.5 9.5l4.8-1.7L12 3z" stroke="#ff7a1a" />
+        <path d="M19 15l.75 2.25L22 18l-2.25.75L19 21l-.75-2.25L16 18l2.25-.75L19 15z" stroke="#f5efe8" />
       </svg>
     );
   }
@@ -455,11 +407,10 @@ export function TechIcon({ name, size = 18, className = '' }) {
   // Prompt Engineering
   if (norm.includes('prompt')) {
     return (
-      <svg width={size} height={size} viewBox="0 0 24 24" className={className} fill="none">
-        <rect x="2" y="4" width="20" height="16" rx="3" fill="#1C1917" stroke="#A855F7" strokeWidth="1.5" />
-        <path d="M6 9l4 3-4 3" stroke="#22C55E" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-        <line x1="12" y1="15" x2="16" y2="15" stroke="#E2E8F0" strokeWidth="2" strokeLinecap="round" />
-        <circle cx="18" cy="8" r="1.5" fill="#F59E0B" />
+      <svg width={size} height={size} viewBox="0 0 24 24" className={className} fill="none" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+        <rect x="3" y="4" width="18" height="16" rx="2.5" stroke="#f5efe8" />
+        <path d="M7 9.5l3.5 2.5L7 14.5" stroke="#ff7a1a" />
+        <line x1="12.5" y1="14.5" x2="17" y2="14.5" stroke="#f5efe8" />
       </svg>
     );
   }
@@ -475,14 +426,15 @@ export function TechIcon({ name, size = 18, className = '' }) {
     );
   }
 
-  // Pandas
+  // Pandas (Clean structural bar-mark)
   if (norm.includes('pandas')) {
     return (
       <svg width={size} height={size} viewBox="0 0 24 24" className={className} fill="none">
-        <rect x="4" y="4" width="3" height="16" rx="1.5" fill="#150458" />
-        <rect x="9" y="8" width="3" height="12" rx="1.5" fill="#E70488" />
-        <rect x="14" y="5" width="3" height="15" rx="1.5" fill="#FFCA00" />
-        <rect x="19" y="10" width="3" height="10" rx="1.5" fill="#00B4D8" />
+        <rect x="5" y="4" width="2.5" height="6.5" rx="0.75" fill="#f5efe8" />
+        <rect x="5" y="12.5" width="2.5" height="7.5" rx="0.75" fill="#f5efe8" />
+        <rect x="10.75" y="7" width="2.5" height="10" rx="0.75" fill="#ff7a1a" />
+        <rect x="16.5" y="4" width="2.5" height="7.5" rx="0.75" fill="#f5efe8" />
+        <rect x="16.5" y="13.5" width="2.5" height="6.5" rx="0.75" fill="#f5efe8" />
       </svg>
     );
   }
@@ -500,11 +452,10 @@ export function TechIcon({ name, size = 18, className = '' }) {
   // SQL / DBMS / Database
   if (norm.includes('sql') || norm.includes('dbms') || norm.includes('database')) {
     return (
-      <svg width={size} height={size} viewBox="0 0 24 24" className={className} fill="none">
-        <ellipse cx="12" cy="5" rx="8" ry="3" fill="#00758F" />
-        <path d="M4 5v5c0 1.7 3.6 3 8 3s8-1.3 8-3V5" stroke="#00758F" strokeWidth="1.5" />
-        <path d="M4 10v5c0 1.7 3.6 3 8 3s8-1.3 8-3v-5" stroke="#00758F" strokeWidth="1.5" />
-        <path d="M4 15v4c0 1.7 3.6 3 8 3s8-1.3 8-3v-4" stroke="#F29111" strokeWidth="1.5" />
+      <svg width={size} height={size} viewBox="0 0 24 24" className={className} fill="none" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+        <ellipse cx="12" cy="5.5" rx="7.5" ry="2.75" stroke="#ff7a1a" />
+        <path d="M4.5 5.5v6.5c0 1.5 3.36 2.75 7.5 2.75s7.5-1.25 7.5-2.75V5.5" stroke="#f5efe8" />
+        <path d="M4.5 12v6.5c0 1.5 3.36 2.75 7.5 2.75s7.5-1.25 7.5-2.75V12" stroke="#f5efe8" />
       </svg>
     );
   }
@@ -512,13 +463,10 @@ export function TechIcon({ name, size = 18, className = '' }) {
   // Operating Systems
   if (norm.includes('operating') || norm.includes('os')) {
     return (
-      <svg width={size} height={size} viewBox="0 0 24 24" className={className} fill="none">
-        <rect x="3" y="4" width="18" height="14" rx="2" fill="#1C1917" stroke="#38BDF8" strokeWidth="1.5" />
-        <circle cx="6.5" cy="7.5" r="1" fill="#EF4444" />
-        <circle cx="9.5" cy="7.5" r="1" fill="#F59E0B" />
-        <circle cx="12.5" cy="7.5" r="1" fill="#10B981" />
-        <path d="M6 13l3-2.5L6 8m4 5h5" stroke="#38BDF8" strokeWidth="1.5" strokeLinecap="round" />
-        <path d="M8 21h8m-4-3v3" stroke="#94A3B8" strokeWidth="1.5" strokeLinecap="round" />
+      <svg width={size} height={size} viewBox="0 0 24 24" className={className} fill="none" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+        <rect x="3" y="4" width="18" height="13" rx="2" stroke="#f5efe8" />
+        <path d="M7 9l2.5 2L7 13m4.5 0H15" stroke="#ff7a1a" />
+        <path d="M8 20h8m-4-3v3" stroke="#f5efe8" />
       </svg>
     );
   }
@@ -526,11 +474,11 @@ export function TechIcon({ name, size = 18, className = '' }) {
   // DSA / Data Structures & Algorithms
   if (norm.includes('dsa') || norm.includes('structure') || norm.includes('algorithm')) {
     return (
-      <svg width={size} height={size} viewBox="0 0 24 24" className={className} fill="none">
-        <circle cx="12" cy="5" r="3" fill="#10B981" />
-        <circle cx="6" cy="17" r="3" fill="#6366F1" />
-        <circle cx="18" cy="17" r="3" fill="#EC4899" />
-        <path d="M10 7.5L7.5 14.5m6.5-7l2.5 7" stroke="#94A3B8" strokeWidth="1.5" />
+      <svg width={size} height={size} viewBox="0 0 24 24" className={className} fill="none" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M12 7.5L6.5 15m5.5-7.5l5.5 7.5" stroke="rgba(245, 239, 232, 0.55)" />
+        <circle cx="12" cy="5.5" r="2.25" stroke="#ff7a1a" fill="#14110f" />
+        <circle cx="6" cy="17.5" r="2.25" stroke="#f5efe8" fill="#14110f" />
+        <circle cx="18" cy="17.5" r="2.25" stroke="#f5efe8" fill="#14110f" />
       </svg>
     );
   }
@@ -538,11 +486,9 @@ export function TechIcon({ name, size = 18, className = '' }) {
   // OOP
   if (norm.includes('oop') || norm.includes('object')) {
     return (
-      <svg width={size} height={size} viewBox="0 0 24 24" className={className} fill="none">
-        <rect x="3" y="3" width="8" height="8" rx="1.5" fill="#3B82F6" />
-        <rect x="13" y="3" width="8" height="8" rx="1.5" fill="#10B981" />
-        <rect x="8" y="13" width="8" height="8" rx="1.5" fill="#F59E0B" />
-        <path d="M7 11v3m10-3v3M11 7h2" stroke="#94A3B8" strokeWidth="1.3" />
+      <svg width={size} height={size} viewBox="0 0 24 24" className={className} fill="none" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" stroke="#f5efe8" />
+        <path d="M12 12l8-4.5M12 12v9M12 12L4 7.5" stroke="#ff7a1a" />
       </svg>
     );
   }
@@ -550,10 +496,9 @@ export function TechIcon({ name, size = 18, className = '' }) {
   // RESTful APIs / API
   if (norm.includes('api') || norm.includes('rest')) {
     return (
-      <svg width={size} height={size} viewBox="0 0 24 24" className={className} fill="none">
-        <path d="M4 15V9a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z" fill="#0EA5E9" fillOpacity="0.2" stroke="#0EA5E9" strokeWidth="1.6" />
-        <path d="M8 12h.01M12 12h.01M16 12h.01" stroke="#0EA5E9" strokeWidth="3" strokeLinecap="round" />
-        <path d="M8 9h8" stroke="#38BDF8" strokeWidth="1.2" strokeLinecap="round" />
+      <svg width={size} height={size} viewBox="0 0 24 24" className={className} fill="none" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+        <rect x="3" y="6" width="18" height="12" rx="2.5" stroke="#f5efe8" />
+        <path d="M8 12h.01M12 12h.01M16 12h.01" stroke="#ff7a1a" strokeWidth="2.4" />
       </svg>
     );
   }
@@ -561,11 +506,11 @@ export function TechIcon({ name, size = 18, className = '' }) {
   // Microservices / Cloud Systems
   if (norm.includes('microservice')) {
     return (
-      <svg width={size} height={size} viewBox="0 0 24 24" className={className} fill="none">
-        <rect x="2" y="3" width="7" height="7" rx="1.5" fill="#6366F1" />
-        <rect x="15" y="3" width="7" height="7" rx="1.5" fill="#10B981" />
-        <rect x="8.5" y="14" width="7" height="7" rx="1.5" fill="#F59E0B" />
-        <path d="M9 6.5h6m-5.5 3.5l2.5 4m5-4l-2.5 4" stroke="#94A3B8" strokeWidth="1.3" strokeLinecap="round" />
+      <svg width={size} height={size} viewBox="0 0 24 24" className={className} fill="none" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+        <rect x="3" y="3.5" width="6.5" height="6.5" rx="1.5" stroke="#f5efe8" />
+        <rect x="14.5" y="3.5" width="6.5" height="6.5" rx="1.5" stroke="#f5efe8" />
+        <rect x="8.75" y="14" width="6.5" height="6.5" rx="1.5" stroke="#ff7a1a" />
+        <path d="M9.5 6.75h5m-6 3.25l2 4m5-4l-2 4" stroke="rgba(245, 239, 232, 0.55)" />
       </svg>
     );
   }

@@ -15,8 +15,13 @@ export function Nav() {
       setIsScrolled(window.scrollY > 20);
     };
 
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener('pageshow', handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('pageshow', handleScroll);
+    };
   }, []);
 
   const [prevPathname, setPrevPathname] = useState(pathname);

@@ -206,9 +206,10 @@
 /* Text label */
 .sling-label {
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.56rem;
   font-weight: 700;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
   color: #ff9d3b;
   text-shadow: 0 0 8px rgba(255, 157, 59, 0.45);
   transition: color var(--transition-fast), opacity 0.18s ease, transform 0.18s ease;

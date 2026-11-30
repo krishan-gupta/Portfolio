@@ -9,7 +9,6 @@ import { skillCategories, databaseTech, csFundamentals, areasOfInterest } from '
 import { achievementsData } from '../../data/achievements';
 import { certifications } from '../../data/certifications';
 import { TechIcon } from '../../components/TechIcon/TechIcon';
-import Grainient from '../../components/Grainient/Grainient';
 import { useReveal } from '../../hooks/useReveal';
 import './Home.css';
 
@@ -273,28 +272,6 @@ export function HomePage() {
       {/* 6.2a Hero to About transition (scroll-over card) & Content Deck with Grainient */}
       <div className="home-content-deck" ref={aboutRef}>
         <div className="deck-grainient-sticky" aria-hidden="true">
-          <Grainient
-            color1="#2e1709"
-            color2="#0e0a07"
-            color3="#050403"
-            timeSpeed={0.35}
-            warpStrength={1.2}
-            warpFrequency={4.5}
-            warpSpeed={2.2}
-            warpAmplitude={45.0}
-            blendAngle={35.0}
-            blendSoftness={0.12}
-            rotationAmount={450.0}
-            noiseScale={1.8}
-            grainAmount={0.07}
-            grainScale={2.4}
-            grainAnimated={true}
-            contrast={1.16}
-            gamma={1.0}
-            saturation={0.82}
-            zoom={0.9}
-            lightMode={false}
-          />
           <div className="deck-grainient-vignette" />
         </div>
 
