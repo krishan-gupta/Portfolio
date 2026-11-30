@@ -1,7 +1,7 @@
 export const GITHUB_USERNAME = 'krishan-gupta';
 export const LEETCODE_USERNAME = 'krishan_gupta';
 
-const CACHE_KEY = 'kg_coding_activity_v1';
+const CACHE_KEY = 'kg_coding_activity_v2';
 const CACHE_TTL_MS = 6 * 60 * 60 * 1000; // 6 hours
 const FETCH_TIMEOUT_MS = 6500;
 
@@ -9,6 +9,13 @@ function toIsoDate(d) {
   const y = d.getFullYear();
   const m = String(d.getMonth() + 1).padStart(2, '0');
   const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+function toUtcIsoDate(d) {
+  const y = d.getUTCFullYear();
+  const m = String(d.getUTCMonth() + 1).padStart(2, '0');
+  const day = String(d.getUTCDate()).padStart(2, '0');
   return `${y}-${m}-${day}`;
 }
 
@@ -81,9 +88,7 @@ function parseLeetCodeCalendar(rawCalendar) {
   for (const [ts, count] of Object.entries(obj)) {
     const ms = Number(ts) * 1000;
     if (!Number.isFinite(ms)) continue;
-    const d = new Date(ms);
-    d.setHours(0, 0, 0, 0);
-    const iso = toIsoDate(d);
+    const iso = toUtcIsoDate(new Date(ms));
     map[iso] = (map[iso] || 0) + (Number(count) || 0);
   }
   return map;
@@ -92,17 +97,17 @@ function parseLeetCodeCalendar(rawCalendar) {
 async function fetchLeetCodeMap() {
   try {
     const data = await fetchJsonWithTimeout(
-      `https://alfa-leetcode-api.onrender.com/${LEETCODE_USERNAME}/calendar`
+      `/api/leetcode?username=${encodeURIComponent(LEETCODE_USERNAME)}`
     );
     if (data?.submissionCalendar) {
       return parseLeetCodeCalendar(data.submissionCalendar);
     }
   } catch {
-    // Try secondary public endpoint
+    // Fallback to public proxy if /api/leetcode is unavailable (e.g. static preview)
   }
 
   const fallbackData = await fetchJsonWithTimeout(
-    `https://leetcode-stats-api.herokuapp.com/${LEETCODE_USERNAME}`
+    `https://alfa-leetcode-api.onrender.com/${LEETCODE_USERNAME}/calendar`
   );
   if (fallbackData?.submissionCalendar) {
     return parseLeetCodeCalendar(fallbackData.submissionCalendar);
@@ -119,19 +124,20 @@ export function readCachedActivity() {
     return {
       days: parsed.days,
       fetchedAt: parsed.fetchedAt || null,
-      source: 'cached',
+      source: parsed.source || 'cached',
     };
   } catch {
     return null;
   }
 }
 
-function writeCachedActivity(days) {
+function writeCachedActivity(days, source) {
   try {
     localStorage.setItem(
       CACHE_KEY,
       JSON.stringify({
         days,
+        source,
         fetchedAt: Date.now(),
       })
     );
@@ -141,7 +147,7 @@ function writeCachedActivity(days) {
 }
 
 export function isCacheFresh(cached) {
-  if (!cached?.fetchedAt) return false;
+  if (!cached?.fetchedAt || cached.source !== 'live') return false;
   return Date.now() - cached.fetchedAt < CACHE_TTL_MS;
 }
 
@@ -179,11 +185,12 @@ export async function loadCodingActivity() {
     leetcode: lcMap ? (lcMap[date] || 0) : (cachedByDate[date]?.leetcode || 0),
   }));
 
-  writeCachedActivity(days);
+  const source = ghOk && lcOk ? 'live' : 'partial';
+  writeCachedActivity(days, source);
 
   return {
     days,
     fetchedAt: Date.now(),
-    source: ghOk && lcOk ? 'live' : 'partial',
+    source,
   };
 }

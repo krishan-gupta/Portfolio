@@ -24,7 +24,7 @@ export const tracks = [
     facts: [
       { value: "1", label: "patent, filed and transferred to industry" },
       { value: "1", label: "research paper in preparation" },
-      { value: "3", label: "AI/ML projects" },
+      { value: "5", label: "AI/ML projects" },
     ],
   },
   {

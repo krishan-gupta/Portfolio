@@ -620,7 +620,7 @@ export function HomePage() {
         <div className="container">
           <div className="contact-card-wrapper">
             <div className="contact-info">
-              <span className="section-label">05 // Transmission</span>
+              <span className="section-label">06 // TRANSMISSION</span>
               <h2 className="contact-heading">
                 Let's build something <span className="text-gradient">together?</span>
               </h2>

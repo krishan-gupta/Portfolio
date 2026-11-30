@@ -1,6 +1,5 @@
-import React, { createContext, useContext, useState, useEffect, useCallback, useMemo } from 'react';
-
-const RouterContext = createContext(null);
+import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import { RouterContext, useRoute } from './utils';
 
 function parsePath(fullUrl = window.location.pathname + window.location.search + window.location.hash) {
   const hashIdx = fullUrl.indexOf('#');
@@ -128,14 +127,6 @@ export function RouterProvider({ children }) {
   );
 }
 
-export function useRoute() {
-  const context = useContext(RouterContext);
-  if (!context) {
-    throw new Error('useRoute must be used within a RouterProvider');
-  }
-  return context;
-}
-
 export function Link({ to, children, className = '', activeClassName = '', onClick, replace = false, ...props }) {
   const { pathname, navigate } = useRoute();
 
@@ -167,30 +158,4 @@ export function Link({ to, children, className = '', activeClassName = '', onCli
       {children}
     </a>
   );
-}
-
-// Simple route pattern matcher supporting /path/:param
-export function matchRoute(pattern, currentPath) {
-  if (pattern === currentPath) return { matched: true, params: {} };
-  if (pattern === '*') return { matched: true, params: {} };
-
-  const patternParts = pattern.split('/').filter(Boolean);
-  const pathParts = currentPath.split('/').filter(Boolean);
-
-  if (patternParts.length !== pathParts.length) return { matched: false, params: {} };
-
-  const params = {};
-  for (let i = 0; i < patternParts.length; i++) {
-    const patternPart = patternParts[i];
-    const pathPart = pathParts[i];
-
-    if (patternPart.startsWith(':')) {
-      const paramName = patternPart.slice(1);
-      params[paramName] = decodeURIComponent(pathPart);
-    } else if (patternPart !== pathPart) {
-      return { matched: false, params: {} };
-    }
-  }
-
-  return { matched: true, params };
 }

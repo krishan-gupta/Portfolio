@@ -37,20 +37,6 @@
   text-decoration: none;
 }
 
-.logo-mark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 9px;
-  transition: transform var(--transition-fast), filter var(--transition-fast);
-}
-
-.nav-logo:hover .logo-mark,
-.footer-hud-logo:hover .logo-mark {
-  transform: scale(1.04);
-  filter: drop-shadow(0 0 12px rgba(255, 122, 26, 0.45));
-}
-
 .logo-name {
   font-family: var(--font-display);
   font-weight: 800;
