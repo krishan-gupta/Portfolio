@@ -119,6 +119,8 @@ export function HomePage() {
     try {
       const payload = new FormData(e.target);
       payload.append('access_key', accessKey);
+      payload.append('from_name', 'Portfolio Contact Form');
+      payload.append('subject', `New Portfolio Message from ${formData.name || 'Visitor'}`);
 
       const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
