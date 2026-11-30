@@ -95,8 +95,3 @@ Portfolio/
 - **GitHub:** [github.com/krishan-gupta](https://github.com/krishan-gupta)
 - **LeetCode:** [leetcode.com/u/krishan_gupta](https://leetcode.com/u/krishan_gupta/)
 
----
-
-## 📄 License
-
-This project is open-source and available under the [MIT License](LICENSE).
