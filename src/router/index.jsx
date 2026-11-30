@@ -21,7 +21,7 @@ export function RouterProvider({ children }) {
   const [currentLocation, setCurrentLocation] = useState(() => parsePath());
   const [isTransitioning, setIsTransitioning] = useState(false);
 
-  const navigate = useCallback((to, { replace = false, preserveScroll = false } = {}) => {
+  const navigate = useCallback((to, { replace = false, preserveScroll = false, skipTransition = false } = {}) => {
     if (!to) return;
     
     // External link
@@ -39,6 +39,38 @@ export function RouterProvider({ children }) {
       return;
     }
 
+    const parsed = parsePath(to);
+
+    // Same-page hash navigation (e.g. /#contact while already on /)
+    if (parsed.hash && parsed.pathname === window.location.pathname) {
+      if (replace) {
+        window.history.replaceState({}, '', to);
+      } else {
+        window.history.pushState({}, '', to);
+      }
+      setCurrentLocation(parsed);
+      const targetId = parsed.hash.replace(/^#/, '');
+      const el = document.getElementById(targetId);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      return;
+    }
+
+    // Query/filter updates without full-page fade transition
+    if (skipTransition) {
+      if (replace) {
+        window.history.replaceState({}, '', to);
+      } else {
+        window.history.pushState({}, '', to);
+      }
+      setCurrentLocation(parsed);
+      if (!preserveScroll && !parsed.hash) {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+      return;
+    }
+
     setIsTransitioning(true);
 
     setTimeout(() => {
@@ -48,7 +80,6 @@ export function RouterProvider({ children }) {
         window.history.pushState({}, '', to);
       }
 
-      const parsed = parsePath(to);
       setCurrentLocation(parsed);
       
       if (!preserveScroll && !parsed.hash) {
@@ -64,7 +95,7 @@ export function RouterProvider({ children }) {
             el.scrollIntoView({ behavior: 'smooth', block: 'center' });
           }
         }
-      }, 70);
+      }, 100);
     }, 120);
   }, []);
 

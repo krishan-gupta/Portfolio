@@ -106,7 +106,6 @@ export const skillCategories = [
     description: 'Creating modern, responsive & accessible user interfaces',
     skills: [
       { name: 'React' },
-      { name: 'JavaScript' },
       { name: 'HTML5' },
       { name: 'CSS3' },
       { name: 'Tailwind CSS' },
@@ -132,8 +131,7 @@ export const databaseTech = [
   'PostgreSQL',
   'Redis',
   'MySQL',
-  'Firebase',
-  'DBMS'
+  'Firebase'
 ];
 
 export const csFundamentals = [

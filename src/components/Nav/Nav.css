@@ -167,6 +167,15 @@
   z-index: 100;
 }
 
+.nav-dropdown-menu::before {
+  content: '';
+  position: absolute;
+  top: -16px;
+  left: 0;
+  right: 0;
+  height: 16px;
+}
+
 .dropdown-menu-header {
   font-family: var(--font-mono);
   font-size: 0.68rem;

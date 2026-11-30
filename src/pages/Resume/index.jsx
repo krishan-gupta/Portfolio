@@ -34,6 +34,17 @@ export function ResumePage({ track: initialTrack }) {
             el.scrollIntoView({ behavior: 'smooth', block: 'center' });
           }
         }, 250);
+      } else if (hash === '#patent') {
+        if (!patentInfo.tracks.includes(currentTrackId)) {
+          navigate(`/resume/${patentInfo.tracks[0]}#patent`, { replace: true });
+          return;
+        }
+        setTimeout(() => {
+          const el = document.getElementById('patent');
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }, 250);
       }
     }
   }, [currentTrackId, navigate]);
@@ -103,16 +114,14 @@ export function ResumePage({ track: initialTrack }) {
         </header>
 
         {/* Experience Section */}
-        <section className="resume-section">
-          <h2 className="resume-sec-title">Experience & Leadership</h2>
-          {trackExperiences.length > 0 ? (
-            trackExperiences.map((exp) => (
+        {trackExperiences.length > 0 && (
+          <section className="resume-section">
+            <h2 className="resume-sec-title">Experience & Leadership</h2>
+            {trackExperiences.map((exp) => (
               <ExperienceCard key={exp.id} experience={exp} />
-            ))
-          ) : (
-            <p style={{ color: 'var(--text-muted)' }}>No experiences tagged for this track.</p>
-          )}
-        </section>
+            ))}
+          </section>
+        )}
 
         {/* Education Section */}
         <section className="resume-section">
@@ -124,7 +133,7 @@ export function ResumePage({ track: initialTrack }) {
                 <span className="education-period">{edu.period}</span>
               </div>
               <div className="education-institution">{edu.institution}</div>
-              {edu.honors && <div className="education-honors">✦ {edu.honors}</div>}
+              {edu.honors && <div className="education-honors">{edu.honors}</div>}
               <p className="education-details">{edu.details}</p>
             </div>
           ))}

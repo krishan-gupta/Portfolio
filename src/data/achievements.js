@@ -5,7 +5,8 @@ export const achievementsData = {
       title: 'Pressure-Release Event Counting Device',
       issuer: 'Intellectual Property Office, India · App No. 202641084492 (Pub. IN202641084492 A1)',
       date: 'Filed 09 July 2026 · Published 17 July 2026',
-      description: 'Co-inventor with VIT Chennai on a smart kitchen utility patent, commercially transferred to JK Best Ideal Smart Kitchen as the Modular Cooker Whistle Counter.'
+      description: 'Co-inventor with VIT Chennai on a smart kitchen utility patent, commercially transferred to JK Best Ideal Smart Kitchen as the Modular Cooker Whistle Counter.',
+      link: '/resume/ai-research#patent'
     },
     {
       id: 'pat-2',

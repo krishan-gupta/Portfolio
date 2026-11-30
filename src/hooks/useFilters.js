@@ -31,7 +31,7 @@ export function useFilters(initialProjects) {
 
     const qs = params.toString();
     const newUrl = qs ? `/projects?${qs}` : '/projects';
-    navigate(newUrl, { replace: true, preserveScroll: true });
+    navigate(newUrl, { replace: true, preserveScroll: true, skipTransition: true });
   }, [pathname, navigate]);
 
   const handleCategoryChange = useCallback((newCat) => {

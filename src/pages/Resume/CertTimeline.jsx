@@ -85,7 +85,7 @@ function CertCard({ cert, index, onOpenImage }) {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Verify credential &#8599;
+                  Verify Credential &#8599;
                 </a>
               )}
               {((cert.certificateUrl && cert.certificateUrl.startsWith('http')) || cert.image) && (
@@ -95,7 +95,7 @@ function CertCard({ cert, index, onOpenImage }) {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  View certificate
+                  View Certificate
                 </a>
               )}
             </div>

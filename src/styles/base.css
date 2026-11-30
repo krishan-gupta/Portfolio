@@ -140,6 +140,12 @@ code, pre, .mono {
   z-index: 1;
 }
 
+@media (min-width: 769px) {
+  .container {
+    max-width: min(var(--container-max), calc(100vw - 176px));
+  }
+}
+
 .section {
   padding-block: clamp(56px, 7vw, 96px);
   padding-inline: 0;

@@ -28,8 +28,15 @@
 
 .site-footer .footer-container {
   max-width: 1440px;
-  padding-left: clamp(1.5rem, 14vw, 15rem);
-  padding-right: clamp(1.5rem, 8vw, 8.5rem);
+  padding-left: max(5.5rem, 6vw);
+  padding-right: max(5.5rem, 6vw);
+}
+
+@media (max-width: 768px) {
+  .site-footer .footer-container {
+    padding-left: 1.15rem;
+    padding-right: 1.15rem;
+  }
 }
 
 .footer-hud-grid {

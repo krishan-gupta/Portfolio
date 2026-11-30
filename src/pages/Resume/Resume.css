@@ -144,10 +144,22 @@
 }
 
 .education-honors {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
   font-family: var(--font-mono);
   font-size: 0.82rem;
   color: #34d399;
   margin-bottom: 0.75rem;
+}
+
+.education-honors::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.7);
 }
 
 .education-details {

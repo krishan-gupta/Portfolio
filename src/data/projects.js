@@ -45,9 +45,9 @@ export const projects = [
     approach: 'Employs bi-encoder neural embedding models (sentence-transformers) combined with vector indexing via FAISS for sub-millisecond similarity matching across large abstract corpuses, featuring cosine similarity ranking and contextual passage extraction.',
     result: 'Fully functioning vector search engine enabling intuitive natural language exploration across technical literature with low latency.',
     metrics: [
-      { label: 'Index Type', value: 'Dense Vector (FAISS)' },
-      { label: 'Embeddings', value: 'sentence-transformers' },
-      { label: 'Search Latency', value: 'Sub-millisecond' }
+      { label: 'Query Mode', value: 'Meaning Over Keywords' },
+      { label: 'Retrieval Speed', value: 'Sub-Millisecond' },
+      { label: 'Ranking', value: 'Cosine Passage Match' }
     ]
   },
   {
@@ -67,9 +67,9 @@ export const projects = [
     approach: 'Formulated an on-device pipeline: automated text bounding box detection, tap-to-edit interactions, inpainting to reconstruct the graphic background behind the letters, and style-matched re-rendering with font metric estimation. Includes undo, before/after comparative slider, and batch processing mode.',
     result: 'Selected for competitive screening at the iQOO Hackathon 2026 concept stage; architectural blueprint and interaction wireframes defined.',
     metrics: [
-      { label: 'Privacy Mode', value: '100% On-Device' },
-      { label: 'Hackathon', value: 'iQOO 2026' },
-      { label: 'Features', value: '7 Core Workflows' }
+      { label: 'Privacy', value: '100% On-Device' },
+      { label: 'Visual Fidelity', value: 'Style-Matched Inpainting' },
+      { label: 'Recognition', value: 'iQOO Hackathon 2026' }
     ]
   },
   {
@@ -89,9 +89,9 @@ export const projects = [
     approach: 'Interfaced an INMP441 I2S digital microphone with an ESP32 microcontroller running an Edge Impulse acoustic classification neural network. Processed audio spectrograms locally and streamed telemetry to Firebase.',
     result: 'Successfully achieved local inference classification on-device with low power consumption and continuous wireless telemetry logging.',
     metrics: [
-      { label: 'Inference Device', value: 'ESP32' },
-      { label: 'Acoustic Model', value: 'Edge Impulse' },
-      { label: 'Cloud Database', value: 'Firebase' }
+      { label: 'Edge Intelligence', value: 'On-Device Classification' },
+      { label: 'Context Aware', value: 'Beyond Raw Decibels' },
+      { label: 'Telemetry', value: 'Live Cloud Hotspot Map' }
     ]
   },
   {
@@ -111,9 +111,9 @@ export const projects = [
     approach: 'Engineered a dual-tier analytical pipeline: Tier-1 vectorized per-pixel Ordinary Least Squares (OLS) regression across 16 time steps with Pearson r confidence, and Tier-2 deep bitemporal Siamese U-Net (BCE + Soft Dice loss) for non-linear morphological change detection. Includes 2030 sprawl extrapolation and Surface Urban Heat Island (SUHI) proxy modeling.',
     result: 'Calibrated across all 13 talukas of Pune District with an interactive photography-first intelligence dashboard, raster pixel inspector, and automated situation report generator.',
     metrics: [
-      { label: 'Coverage Area', value: '15,643 km²' },
+      { label: 'Coverage Area', value: '15,643 km² (13 Talukas)' },
       { label: 'Temporal Baseline', value: '16 Years (2010–2025)' },
-      { label: 'ML Models', value: 'OLS + Siamese U-Net' }
+      { label: 'Forecasting', value: '2030 Urban Sprawl & Heat' }
     ]
   },
   {
@@ -133,9 +133,9 @@ export const projects = [
     approach: 'Leveraged Google MediaPipe pose_world_landmarks to compute true 3D Euclidean joint angles immune to camera tilt or perspective distortion. Features automatic user viewpoint detection, Exponential Moving Average (EMA) landmark jitter smoothing, hysteresis feedback debouncing, and biomechanical state machines tracking concentric, peak, and eccentric phases for Bicep Curls, Squats, and Tricep Extensions.',
     result: 'Delivered an interactive virtual workout trainer operating at high frame rates with real-time HUD visual cues and clean repetition verification.',
     metrics: [
-      { label: 'Joint Geometry', value: '3D Camera-Invariant' },
-      { label: 'Motion Smoothing', value: 'Temporal EMA' },
-      { label: 'Supported Movements', value: 'Curls, Squats, Triceps' }
+      { label: 'Sensor-Free', value: '3D Camera-Invariant' },
+      { label: 'Form Coaching', value: 'Real-Time Rep & Angle HUD' },
+      { label: 'Noise Filtering', value: 'Zero-Jitter EMA Tracking' }
     ]
   },
   {
@@ -155,8 +155,9 @@ export const projects = [
     approach: 'Integrated TMDB API for dynamic search, trending filters, and metadata with the YouTube API for trailer previews.',
     result: 'Delivered a snappy, responsive web application for movie exploration and recommendation.',
     metrics: [
-      { label: 'API Integrations', value: 'TMDB + YouTube' },
-      { label: 'Type', value: 'Web App' }
+      { label: 'Unified Discovery', value: 'Ratings + Trailers in One' },
+      { label: 'Filtering', value: 'Genre & Trend Search' },
+      { label: 'Experience', value: 'Zero-Bounce Single Page' }
     ]
   },
   {
@@ -176,9 +177,9 @@ export const projects = [
     approach: 'Engineered with React 19 and Vite using vanilla CSS design tokens, glassmorphism, responsive clamp typography, shader-based Horizon Bloom and Meteors canvas backgrounds, and targeted role tracks.',
     result: 'Responsive, zero external UI framework bloat, fast load performance, and custom interactive presentation across all devices.',
     metrics: [
-      { label: 'Framework', value: 'React 19 + Vite' },
-      { label: 'Styling', value: 'Vanilla CSS Tokens' },
-      { label: 'Graphics', value: 'Custom Canvas Shaders' }
+      { label: 'Tailored Views', value: '3 Role-Specific Resumes' },
+      { label: 'Visual Engine', value: 'Interactive WebGL Shaders' },
+      { label: 'Architecture', value: 'Zero UI Bloat' }
     ]
   }
 ];

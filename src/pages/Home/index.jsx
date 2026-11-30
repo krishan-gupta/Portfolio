@@ -497,7 +497,19 @@ export function HomePage() {
               <h3 className="achievement-column-title">Patents & Research</h3>
               <div className="recognition-cards-grid">
                 {achievementsData.patents.map((item) => (
-                  <div key={item.id} className="compact-item-card">
+                  <div
+                    key={item.id}
+                    className={`compact-item-card${item.link ? ' compact-cert-card' : ''}`}
+                    onClick={item.link ? () => navigate(item.link) : undefined}
+                    role={item.link ? 'link' : undefined}
+                    tabIndex={item.link ? 0 : undefined}
+                    onKeyDown={item.link ? (e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        navigate(item.link);
+                      }
+                    } : undefined}
+                  >
                     <div className="compact-item-meta">
                       <span className="compact-item-issuer">{item.issuer}</span>
                       <span>{item.date}</span>
@@ -680,7 +692,7 @@ export function HomePage() {
                       type="text"
                       required
                       className="form-input"
-                      placeholder="Jane Doe"
+                      placeholder="Krishan Gupta"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       disabled={formStatus === 'submitting'}
@@ -695,7 +707,7 @@ export function HomePage() {
                       type="email"
                       required
                       className="form-input"
-                      placeholder="jane@company.com"
+                      placeholder="krishan@company.com"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       disabled={formStatus === 'submitting'}

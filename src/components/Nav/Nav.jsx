@@ -67,7 +67,20 @@ export function Nav() {
               className={`nav-link nav-link-dropdown ${pathname.startsWith('/resume') ? 'nav-link-active' : ''}`}
             >
               Resume Tracks
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className={`dropdown-chevron ${resumeDropdownOpen ? 'rotated' : ''}`}>
+              <svg
+                width="12"
+                height="12"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                className={`dropdown-chevron ${resumeDropdownOpen ? 'rotated' : ''}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  setResumeDropdownOpen(prev => !prev);
+                }}
+              >
                 <polyline points="6 9 12 15 18 9" />
               </svg>
             </Link>
@@ -92,9 +105,9 @@ export function Nav() {
 
         {/* Right CTA */}
         <div className="nav-actions">
-          <a href="#contact" className="btn btn-sm btn-secondary nav-contact-btn">
+          <Link to="/#contact" className="btn btn-sm btn-secondary nav-contact-btn">
             Get In Touch
-          </a>
+          </Link>
 
           {/* Mobile hamburger button */}
           <button
@@ -136,9 +149,9 @@ export function Nav() {
                 </Link>
               ))}
             </div>
-            <a href="#contact" className="btn btn-primary mobile-cta" onClick={() => setMobileMenuOpen(false)}>
+            <Link to="/#contact" className="btn btn-primary mobile-cta" onClick={() => setMobileMenuOpen(false)}>
               Contact & Inquiries
-            </a>
+            </Link>
             <div className="mobile-socials-row">
               <a href="https://linkedin.com/in/krishangupta1607" target="_blank" rel="noopener noreferrer" className="mobile-social-link" aria-label="LinkedIn">
                 <TechIcon name="linkedin" size={18} />

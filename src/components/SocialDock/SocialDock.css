@@ -1,12 +1,13 @@
 .social-dock-wrapper {
   position: fixed;
-  bottom: 2.5rem;
-  left: 2rem;
+  bottom: 1.75rem;
+  left: 1rem;
   z-index: 90;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 0.65rem;
-  padding: 0.45rem 0.65rem;
+  gap: 0.55rem;
+  padding: 0.5rem 0.45rem;
   background: rgba(20, 16, 13, 0.94);
   border: 1.5px solid rgba(255, 140, 42, 0.45);
   border-radius: var(--radius-full);
@@ -134,7 +135,8 @@
 /* Tooltip */
 .dock-tooltip {
   position: absolute;
-  top: -34px;
+  top: 50%;
+  left: calc(100% + 10px);
   background: var(--bg-elev);
   border: 1px solid var(--border-light);
   color: var(--text);
@@ -145,14 +147,14 @@
   white-space: nowrap;
   opacity: 0;
   pointer-events: none;
-  transform: translateY(4px);
+  transform: translateY(-50%) translateX(-4px);
   transition: all var(--transition-fast);
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
 }
 
 .dock-item:hover .dock-tooltip {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(-50%) translateX(0);
 }
 
 @media (max-width: 768px) {
