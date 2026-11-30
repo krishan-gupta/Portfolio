@@ -1,0 +1,61 @@
+export const patentInfo = {
+  id: 'patent-202641084492',
+  tracks: ['ai-research'],
+  title: 'Pressure-Release Event Counting Device',
+  commercialTitle: 'Modular Cooker Whistle Counter',
+  patentType: 'Utility Patent (Indian Patent Application)',
+  status: 'Published & Transferred to Industry',
+  applicationNo: '202641084492',
+  publicationNo: 'IN202641084492 A1',
+  journalNo: '29/2026',
+  filingDate: '09 July 2026',
+  publicationDate: '17 July 2026',
+  office: 'Intellectual Property Office, India',
+  searchUrl: 'https://iprsearch.ipindia.gov.in/PublicSearch',
+  applicant: 'Vellore Institute of Technology (VIT), Chennai',
+  inventors: [
+    'Raja Rajeswari. G',
+    'Rajkumar Murugesan',
+    'Krishan Gupta',
+  ],
+  ipcCodes: [
+    'A47J 27/09',
+    'A47J 27/08',
+    'A47J 27/092',
+    'A47J 36/32',
+    'A47J 27/62',
+  ],
+  commercialization: {
+    partner: 'JK Best Ideal Smart Kitchen',
+    milestone: 'VIT Chennai — 6th Technology Transfer to Industry',
+    date: 'August 2026',
+    transferredAs: 'Modular Cooker Whistle Counter (Design + Utility Patent)',
+  },
+  summary:
+    'A smart kitchen device developed at VIT Chennai that automatically detects and counts pressure-release events ("whistles") on standard pressure cookers, helping prevent overcooking and enhancing everyday kitchen safety.',
+  highlights: [
+    'Real-time digital whistle count display with simple clip-on installation',
+    'Battery-operated, affordable, and compatible with standard pressure cookers',
+    'Transferred by VIT Chennai Office of Intellectual Property Strategy to JK Best Ideal Smart Kitchen',
+  ],
+  media: [
+    {
+      id: 'publication',
+      src: '/patents/patent-publication.jpg',
+      alt: 'Indian Patent Application Publication IN202641084492 A1',
+      caption: 'Official Publication (IN202641084492 A1)',
+    },
+    {
+      id: 'poster',
+      src: '/patents/tech-transfer-poster.jpg',
+      alt: 'Technology Transfer Poster — Modular Cooker Whistle Counter prototype',
+      caption: 'Prototype & Technology Transfer Poster',
+    },
+    {
+      id: 'ceremony',
+      src: '/patents/tech-transfer-ceremony.jpg',
+      alt: 'VIT Chennai Technology Transfer Ceremony banner with JK Best Ideal Smart Kitchen',
+      caption: 'Technology Transfer Ceremony (Aug 2026)',
+    },
+  ],
+};

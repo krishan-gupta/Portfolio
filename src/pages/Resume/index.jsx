@@ -1,8 +1,9 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useRoute } from '../../router';
 import { getTrackById, defaultTrackId } from '../../data/tracks';
 import { getExperiencesForTrack, education } from '../../data/resume';
 import { certifications, isroParticipation } from '../../data/certifications';
+import { patentInfo } from '../../data/patents';
 import { CertTimeline } from './CertTimeline';
 import { BranchedMenu } from '../../components/BranchedMenu/BranchedMenu';
 import { ExperienceCard } from '../../components/ExperienceCard/ExperienceCard';
@@ -12,6 +13,7 @@ import './Resume.css';
 
 export function ResumePage({ track: initialTrack }) {
   const { navigate } = useRoute();
+  const [copiedPatentNo, setCopiedPatentNo] = useState(false);
   const currentTrackId = initialTrack || defaultTrackId;
   const currentTrack = getTrackById(currentTrackId);
   const trackExperiences = getExperiencesForTrack(currentTrackId);
@@ -127,6 +129,119 @@ export function ResumePage({ track: initialTrack }) {
             </div>
           ))}
         </section>
+
+        {/* Patent & Technology Transfer (AI/ML & Developer Tracks) */}
+        {patentInfo.tracks.includes(currentTrackId) && (
+          <section id="patent" className="resume-section">
+            <h2 className="resume-sec-title">Patent &amp; Technology Transfer</h2>
+            <article className="patent-showcase-card">
+              <div className="patent-header">
+                <div className="isro-meta">
+                  <span className="isro-issuer">{patentInfo.office}</span>
+                  <span className="isro-chip-type">{patentInfo.patentType}</span>
+                  <span className="cert-verified">{patentInfo.status}</span>
+                </div>
+                <h3 className="patent-title">{patentInfo.title}</h3>
+                <p className="patent-commercial">
+                  Commercialized as <strong>{patentInfo.commercialTitle}</strong> · {patentInfo.commercialization.milestone}
+                </p>
+                <p className="isro-desc">{patentInfo.summary}</p>
+              </div>
+
+              <dl className="patent-meta-grid">
+                <div>
+                  <dt>Application No.</dt>
+                  <dd><code>{patentInfo.applicationNo}</code></dd>
+                </div>
+                <div>
+                  <dt>Publication No.</dt>
+                  <dd><code>{patentInfo.publicationNo}</code> (Journal {patentInfo.journalNo})</dd>
+                </div>
+                <div>
+                  <dt>Filing Date</dt>
+                  <dd>{patentInfo.filingDate}</dd>
+                </div>
+                <div>
+                  <dt>Publication Date</dt>
+                  <dd>{patentInfo.publicationDate}</dd>
+                </div>
+                <div>
+                  <dt>Applicant</dt>
+                  <dd>{patentInfo.applicant}</dd>
+                </div>
+                <div>
+                  <dt>Inventors</dt>
+                  <dd>
+                    {patentInfo.inventors.map((inv, idx) => (
+                      <span key={inv}>
+                        {inv === 'Krishan Gupta' ? <strong>{inv}</strong> : inv}
+                        {idx < patentInfo.inventors.length - 1 ? ', ' : ''}
+                      </span>
+                    ))}
+                  </dd>
+                </div>
+                <div>
+                  <dt>Industry Partner</dt>
+                  <dd>{patentInfo.commercialization.partner} ({patentInfo.commercialization.date})</dd>
+                </div>
+                <div>
+                  <dt>IPC Classification</dt>
+                  <dd className="patent-ipc">{patentInfo.ipcCodes.join(' · ')}</dd>
+                </div>
+              </dl>
+
+              <ul className="patent-highlights">
+                {patentInfo.highlights.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+
+              <div className="isro-actions">
+                <a
+                  className="cert-btn cert-btn--primary"
+                  href={patentInfo.searchUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Verify on IP India Search &#8599;
+                </a>
+                <button
+                  type="button"
+                  className="cert-btn"
+                  onClick={async () => {
+                    try {
+                      await navigator.clipboard.writeText(patentInfo.applicationNo);
+                      setCopiedPatentNo(true);
+                      setTimeout(() => setCopiedPatentNo(false), 1500);
+                    } catch {
+                      /* ignore */
+                    }
+                  }}
+                >
+                  {copiedPatentNo ? 'Copied Application No.' : `Copy App No. (${patentInfo.applicationNo})`}
+                </button>
+              </div>
+
+              <div className="patent-gallery">
+                {patentInfo.media.map((m) => (
+                  <a
+                    key={m.id}
+                    href={m.src}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="patent-media-card"
+                    title={`Open ${m.caption}`}
+                  >
+                    <div className="patent-media-thumb">
+                      <img src={m.src} alt={m.alt} loading="lazy" />
+                    </div>
+                    <span className="patent-media-caption">{m.caption} &#8599;</span>
+                  </a>
+                ))}
+              </div>
+            </article>
+          </section>
+        )}
 
         {/* Hackathons */}
         <section id="hackathons-competitions" className="resume-section">

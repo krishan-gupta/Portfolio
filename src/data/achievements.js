@@ -3,9 +3,9 @@ export const achievementsData = {
     {
       id: 'pat-1',
       title: 'Pressure-Release Event Counting Device',
-      issuer: 'Filed via VIT Chennai (Application No. 202641084492)',
-      date: 'Filed July 2026',
-      description: 'Patent application filed with Krishan Gupta as co-inventor. Published and successfully technology-transferred to industry.'
+      issuer: 'Intellectual Property Office, India · App No. 202641084492 (Pub. IN202641084492 A1)',
+      date: 'Filed 09 July 2026 · Published 17 July 2026',
+      description: 'Co-inventor with VIT Chennai on a smart kitchen utility patent, commercially transferred to JK Best Ideal Smart Kitchen as the Modular Cooker Whistle Counter.'
     },
     {
       id: 'pat-2',

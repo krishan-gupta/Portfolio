@@ -2,7 +2,6 @@ export const projectCategories = [
   { id: 'all', label: 'All Projects' },
   { id: 'ai-ml', label: 'AI / ML' },
   { id: 'web', label: 'Web & Tools' },
-  { id: 'cloud', label: 'Cloud & IoT' },
   { id: 'hackathon', label: 'Hackathons' }
 ];
 
@@ -25,8 +24,8 @@ export const projects = [
     result: 'Frontend admin dashboard interface completed and verified; architectural blueprint ready for university-wide rollout upon backend integration.',
     metrics: [
       { label: 'Campus Scale', value: '15,000+ Students' },
-      { label: 'Interface Status', value: 'Built' },
-      { label: 'Mobile Wrapper', value: 'Capacitor.js' }
+      { label: 'Triple Interfaces', value: 'Admin + Student + Washermen' },
+      { label: 'Order Lifecycle', value: 'Live Queue & Pickup' }
     ]
   },
   {
@@ -76,7 +75,7 @@ export const projects = [
   {
     slug: 'noise-pollution-monitor',
     title: 'AI-Powered Noise Pollution Monitor',
-    category: 'cloud',
+    category: 'ai-ml',
     tracks: ['ai-research'],
     status: 'Foundational project',
     date: '2025 — 2026',
@@ -98,15 +97,15 @@ export const projects = [
   {
     slug: 'geovigil',
     title: 'GeoVigil: AI Earth Intelligence & Temporal Analytics',
-    category: 'ai-ml',
+    category: 'hackathon',
     tracks: ['ai-research'],
     status: 'Built (SIH 2026)',
     date: '2026',
     summary: 'Longitudinal Earth Observation, dual-tier machine learning (16-yr OLS + Siamese U-Net), and urban sprawl forecasting across 15,643 km².',
-    tags: ['Sentinel-2', 'Landsat', 'Siamese U-Net', 'PyTorch', 'Computer Vision', 'GIS', 'Flask', 'Vite'],
+    tags: ['Sentinel-2', 'Landsat', 'Siamese U-Net', 'PyTorch', 'Computer Vision', 'GIS', 'Flask', 'Vite', 'Hackathon'],
     github: 'https://github.com/krishan-gupta/GeoVigil',
     demo: '',
-    role: 'AI/ML project',
+    role: 'Hackathon project',
     overview: 'An end-to-end AI-powered Earth Observation intelligence platform ingesting a 16-year continuous baseline (2010–2025) of cloud-free multispectral satellite imagery (Sentinel-2 and harmonized Landsat-7/8/9) with Dynamic World 9-class LULC labels to quantify urban sprawl and ecological vulnerability across the 15,643 km² Pune District.',
     problem: 'Municipal authorities and urban planners struggle to differentiate permanent concrete sprawl from cyclical vegetation loss or seasonal rainfall variations, resulting in unmonitored environmental stress and surface heat island spikes.',
     approach: 'Engineered a dual-tier analytical pipeline: Tier-1 vectorized per-pixel Ordinary Least Squares (OLS) regression across 16 time steps with Pearson r confidence, and Tier-2 deep bitemporal Siamese U-Net (BCE + Soft Dice loss) for non-linear morphological change detection. Includes 2030 sprawl extrapolation and Surface Urban Heat Island (SUHI) proxy modeling.',

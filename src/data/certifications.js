@@ -41,7 +41,7 @@ export const certifications = [
     credentialId: "yculx1BDQqGUfmecC8g4Gw",
     credentialUrl: "https://learn.nvidia.com/certificates?id=yculx1BDQqGUfmecC8g4Gw#",
     certificateUrl: "/certs/nvidia-jetson.png",
-    tracks: ["ai-research"],
+    tracks: ["developer"],
   },
   {
     id: "bcg-genai",
@@ -55,7 +55,7 @@ export const certifications = [
     credentialId: "696ca0798d5b9c666d3ae1ee",
     credentialUrl: "https://www.theforage.com/completion-certificates/SKZxezskWgmFjRvj9/gabev3vXhuACr48eb_SKZxezskWgmFjRvj9_696ca0798d5b9c666d3ae1ee_1771108484394_completion_certificate.pdf",
     certificateUrl: "https://www.theforage.com/completion-certificates/SKZxezskWgmFjRvj9/gabev3vXhuACr48eb_SKZxezskWgmFjRvj9_696ca0798d5b9c666d3ae1ee_1771108484394_completion_certificate.pdf",
-    tracks: ["ai-research"],
+    tracks: ["developer"],
   },
   {
     id: "ibm-genai",
